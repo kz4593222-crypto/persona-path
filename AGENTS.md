@@ -20,7 +20,7 @@
 - Assign illustration assets to distinct screen slots in the browser-safe character pose module; keep day portraits in the separate browser-safe day-portraits mapping so onboarding and goal art stay untouched.
 - Frame day-card portraits purely in CSS: each image is height-fitted, anchored to the card's bottom edge and faded into the box colour, so any waist-up portrait added to the day-portraits mapping rises out of the box without per-image frame data.
 - Persist day completion through server functions scoped by a server-issued HttpOnly device capability; deny direct Data API access to that table.
-- The signed-in dashboard lives under the managed `_authenticated` layout as `/dashboard` (Workout), `/dashboard/recovery`, `/dashboard/community` (view search param) and `/dashboard/me`, sharing one react-query `['account']` load, so each section stays a separate route with one fixed bottom nav.
+- Keep dashboard routes at top-level and client-rendered so guests can use a device-local plan; private account/community records remain gated by authentication and RLS.
 - Split member data: `profiles` (name/photo, readable by all members, name lock and avatar path enforced by a DB trigger) vs owner-only `fitness_profiles`, so community never exposes body details.
 - Community reads/writes use the browser client under RLS with realtime invalidation of `['community']`; replies are messages with `reply_to_id`, likes are a separate table.
 - Profile photos live in a private bucket (public buckets are blocked by workspace policy) readable by signed-in members and shown via signed URLs.
