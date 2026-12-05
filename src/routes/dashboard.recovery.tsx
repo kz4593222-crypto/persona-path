@@ -2,11 +2,12 @@ import { useState, type CSSProperties } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AlarmClock, BedDouble, Check, Droplet, Footprints, Info, Moon, Salad, StretchHorizontal, Utensils, Beef, Wheat, Droplets } from "lucide-react";
 import { useAccount } from "@/components/dashboard/use-account";
+import { readLocalFitnessPlan } from "@/lib/pending-plan";
 import { goals } from "@/lib/goals";
 import { recoveryHero, recoverySleep, recoveryWater, mealImages } from "@/lib/recovery-images";
 import { bedtimeFor, dailyCalories, macros, mealPlan, needsDoctorNote, sleepGapHours, sleepTargetHours, waterLitres } from "@/lib/recovery";
 
-export const Route = createFileRoute("/_authenticated/dashboard/recovery")({
+export const Route = createFileRoute("/dashboard/recovery")({
   head: () => ({ meta: [
     { title: "Recovery — Diet & Sleep Plan" },
     { name: "description", content: "Your daily calories, meals, water and sleep schedule for faster recovery." },
@@ -31,7 +32,7 @@ const formatHours = (hours: number) => `${Math.floor(hours)}h${hours % 1 ? " 30m
 function RecoveryTab() {
   const { data: account } = useAccount();
   const [wake, setWake] = useState("07:00");
-  const fitness = account?.fitness;
+  const fitness = account?.fitness ?? readLocalFitnessPlan();
   if (!fitness) return null;
   const input = { gender: fitness.gender, goal: fitness.goal, answers: fitness.answers };
   const calories = dailyCalories(input);

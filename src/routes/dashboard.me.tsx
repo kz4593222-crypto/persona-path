@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Activity, CalendarDays, Camera, CheckCircle2, ChevronRight, Clock, Dumbbell, Flame, HeartPulse, Home, Loader2, Lock, LogOut, Moon, Pencil, Ruler, RotateCcw, Scale, Target, UserRound, Cake, Gauge } from "lucide-react";
+import { Activity, CalendarDays, Camera, CheckCircle2, ChevronRight, Clock, Dumbbell, Flame, HeartPulse, Home, Loader2, Lock, LogOut, LogIn, Moon, Pencil, Ruler, RotateCcw, Scale, Target, UserRound, Cake, Gauge } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,8 +14,9 @@ import { currentPlanDay, daysSinceStart, nextNameChange, validDisplayName, NAME_
 import { goals } from "@/lib/goals";
 import { questions } from "@/lib/questionnaire";
 import { bmi } from "@/lib/recovery";
+import { readLocalFitnessPlan } from "@/lib/pending-plan";
 
-export const Route = createFileRoute("/_authenticated/dashboard/me")({
+export const Route = createFileRoute("/dashboard/me")({
   head: () => ({ meta: [
     { title: "Me — Profile and Progress" },
     { name: "description", content: "Your name, photo, body details and how long you've been on your plan." },
@@ -45,10 +46,30 @@ function MeTab() {
   const [name, setName] = useState("");
   const [savingName, setSavingName] = useState(false);
   const [cropSrc, setCropSrc] = useState<string | null>(null);
-  const fitness = account?.fitness;
+  const fitness = account?.fitness ?? readLocalFitnessPlan();
   const progress = usePlanProgress(fitness ? `${fitness.gender}:${fitness.goal}` : "male:abs");
   useEffect(() => () => { if (cropSrc) URL.revokeObjectURL(cropSrc); }, [cropSrc]);
-  if (!account || !fitness) return null;
+  if (!fitness) return <main className="plan-page dash-page me-page">
+    <header className="dash-header"><p className="plan-eyebrow">Your profile</p><h1 className="plan-title">Me</h1></header>
+    <section className="me-guest-card"><span className="me-guest-icon"><LogIn aria-hidden="true" /></span><h2>Sign in or sign up</h2><p>Create or open your account to save your plan and access your profile.</p><Button variant="next" asChild><Link to="/auth">Continue<ChevronRight aria-hidden="true" /></Link></Button></section>
+  </main>;
+
+  const since = daysSinceStart(fitness.plan_started_at);
+  const today = currentPlanDay(fitness.plan_started_at);
+  const done = progress.days.length;
+  if (!account) return <main className="plan-page dash-page me-page">
+    <header className="dash-header"><p className="plan-eyebrow">Your profile</p><h1 className="plan-title">Me</h1></header>
+    <section className="me-guest-card">
+      <span className="me-guest-icon"><LogIn aria-hidden="true" /></span>
+      <p className="plan-eyebrow">Your plan is ready</p>
+      <h2>Keep your 30-day plan</h2>
+      <p>Sign in or create an account to save your routine and join the community.</p>
+      <Button variant="next" asChild><Link to="/auth">Sign in / Sign up<ChevronRight aria-hidden="true" /></Link></Button>
+      <div className="me-guest-plan"><span>{goals.find(goal => goal.id === fitness.goal)?.label ?? "Fitness plan"}</span><span>Day {today} of 30</span><span>{done} completed</span></div>
+      <div className="me-guest-progress"><div><strong>Plan progress</strong><span>{Math.round(done / 30 * 100)}%</span></div><progress max={30} value={done} aria-label={`${done} of 30 days completed`} /></div>
+      <p className="me-guest-note">Started {since === 1 ? "today" : `${since} days ago`}</p>
+    </section>
+  </main>;
 
   const { profile } = account;
   const lockedUntil = nextNameChange(profile.name_changed_at);
@@ -93,12 +114,9 @@ function MeTab() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    await navigate({ to: "/auth", replace: true });
+    await navigate({ to: "/dashboard/me", replace: true });
   };
 
-  const since = daysSinceStart(fitness.plan_started_at);
-  const today = currentPlanDay(fitness.plan_started_at);
-  const done = progress.days.length;
   const body = [
     { label: "Gender", value: fitness.gender === "female" ? "Female" : "Male", icon: UserRound },
     { label: "Age", value: `${answers["age"]} years`, icon: Cake },

@@ -94,9 +94,10 @@ export function useToggleLike() {
 }
 
 /** Live updates: new messages, likes and member name/photo changes refresh the community. */
-export function useCommunityLive() {
+export function useCommunityLive(enabled = true) {
   const queryClient = useQueryClient();
   useEffect(() => {
+    if (!enabled) return;
     const refresh = () => void queryClient.invalidateQueries({ queryKey: ['community'] });
     const channel = supabase
       .channel(`community-${Math.random().toString(36).slice(2)}`)
@@ -105,7 +106,7 @@ export function useCommunityLive() {
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles' }, refresh)
       .subscribe();
     return () => { void supabase.removeChannel(channel); };
-  }, [queryClient]);
+  }, [enabled, queryClient]);
 }
 
 export function formatMessageTime(iso: string, now = new Date()) {

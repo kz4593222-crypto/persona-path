@@ -10,25 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContinueRouteImport } from './routes/continue'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as NextRouteImport } from './routes/next'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as ContinueIndexRouteImport } from './routes/continue.index'
 import { Route as ContinueStepRouteImport } from './routes/continue.$step'
-import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
-import { Route as AuthenticatedDashboardCommunityRouteImport } from './routes/_authenticated/dashboard.community'
-import { Route as AuthenticatedDashboardMeRouteImport } from './routes/_authenticated/dashboard.me'
-import { Route as AuthenticatedDashboardRecoveryRouteImport } from './routes/_authenticated/dashboard.recovery'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
+import { Route as DashboardCommunityRouteImport } from './routes/dashboard.community'
+import { Route as DashboardMeRouteImport } from './routes/dashboard.me'
+import { Route as DashboardRecoveryRouteImport } from './routes/dashboard.recovery'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -41,15 +36,15 @@ const ContinueRoute = ContinueRouteImport.update({
   path: '/continue',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NextRoute = NextRouteImport.update({
   id: '/next',
   path: '/next',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ContinueIndexRoute = ContinueIndexRouteImport.update({
   id: '/',
@@ -61,69 +56,64 @@ const ContinueStepRoute = ContinueStepRouteImport.update({
   path: '/$step',
   getParentRoute: () => ContinueRoute,
 } as any)
-const AuthenticatedDashboardIndexRoute =
-  AuthenticatedDashboardIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardCommunityRoute =
-  AuthenticatedDashboardCommunityRouteImport.update({
-    id: '/community',
-    path: '/community',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardMeRoute =
-  AuthenticatedDashboardMeRouteImport.update({
-    id: '/me',
-    path: '/me',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
-const AuthenticatedDashboardRecoveryRoute =
-  AuthenticatedDashboardRecoveryRouteImport.update({
-    id: '/recovery',
-    path: '/recovery',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardCommunityRoute = DashboardCommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardMeRoute = DashboardMeRouteImport.update({
+  id: '/me',
+  path: '/me',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardRecoveryRoute = DashboardRecoveryRouteImport.update({
+  id: '/recovery',
+  path: '/recovery',
+  getParentRoute: () => DashboardRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/continue': typeof ContinueRouteWithChildren
+  '/dashboard': typeof DashboardRouteWithChildren
   '/next': typeof NextRoute
-  '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/continue/$step': typeof ContinueStepRoute
+  '/dashboard/community': typeof DashboardCommunityRoute
+  '/dashboard/me': typeof DashboardMeRoute
+  '/dashboard/recovery': typeof DashboardRecoveryRoute
   '/continue/': typeof ContinueIndexRoute
-  '/dashboard/community': typeof AuthenticatedDashboardCommunityRoute
-  '/dashboard/me': typeof AuthenticatedDashboardMeRoute
-  '/dashboard/recovery': typeof AuthenticatedDashboardRecoveryRoute
-  '/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/next': typeof NextRoute
   '/continue/$step': typeof ContinueStepRoute
+  '/dashboard/community': typeof DashboardCommunityRoute
+  '/dashboard/me': typeof DashboardMeRoute
+  '/dashboard/recovery': typeof DashboardRecoveryRoute
   '/continue': typeof ContinueIndexRoute
-  '/dashboard/community': typeof AuthenticatedDashboardCommunityRoute
-  '/dashboard/me': typeof AuthenticatedDashboardMeRoute
-  '/dashboard/recovery': typeof AuthenticatedDashboardRecoveryRoute
-  '/dashboard': typeof AuthenticatedDashboardIndexRoute
+  '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/continue': typeof ContinueRouteWithChildren
+  '/dashboard': typeof DashboardRouteWithChildren
   '/next': typeof NextRoute
-  '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/continue/$step': typeof ContinueStepRoute
+  '/dashboard/community': typeof DashboardCommunityRoute
+  '/dashboard/me': typeof DashboardMeRoute
+  '/dashboard/recovery': typeof DashboardRecoveryRoute
   '/continue/': typeof ContinueIndexRoute
-  '/_authenticated/dashboard/community': typeof AuthenticatedDashboardCommunityRoute
-  '/_authenticated/dashboard/me': typeof AuthenticatedDashboardMeRoute
-  '/_authenticated/dashboard/recovery': typeof AuthenticatedDashboardRecoveryRoute
-  '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,13 +121,13 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/continue'
-    | '/next'
     | '/dashboard'
+    | '/next'
     | '/continue/$step'
-    | '/continue/'
     | '/dashboard/community'
     | '/dashboard/me'
     | '/dashboard/recovery'
+    | '/continue/'
     | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -145,32 +135,31 @@ export interface FileRouteTypes {
     | '/auth'
     | '/next'
     | '/continue/$step'
-    | '/continue'
     | '/dashboard/community'
     | '/dashboard/me'
     | '/dashboard/recovery'
+    | '/continue'
     | '/dashboard'
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
     | '/auth'
     | '/continue'
+    | '/dashboard'
     | '/next'
-    | '/_authenticated/dashboard'
     | '/continue/$step'
+    | '/dashboard/community'
+    | '/dashboard/me'
+    | '/dashboard/recovery'
     | '/continue/'
-    | '/_authenticated/dashboard/community'
-    | '/_authenticated/dashboard/me'
-    | '/_authenticated/dashboard/recovery'
-    | '/_authenticated/dashboard/'
+    | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ContinueRoute: typeof ContinueRouteWithChildren
+  DashboardRoute: typeof DashboardRouteWithChildren
   NextRoute: typeof NextRoute
 }
 
@@ -181,13 +170,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -204,19 +186,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContinueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/next': {
       id: '/next'
       path: '/next'
       fullPath: '/next'
       preLoaderRoute: typeof NextRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/continue/': {
       id: '/continue/'
@@ -232,67 +214,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContinueStepRouteImport
       parentRoute: typeof ContinueRoute
     }
-    '/_authenticated/dashboard/': {
-      id: '/_authenticated/dashboard/'
+    '/dashboard/': {
+      id: '/dashboard/'
       path: '/'
       fullPath: '/dashboard/'
-      preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof DashboardRoute
     }
-    '/_authenticated/dashboard/community': {
-      id: '/_authenticated/dashboard/community'
+    '/dashboard/community': {
+      id: '/dashboard/community'
       path: '/community'
       fullPath: '/dashboard/community'
-      preLoaderRoute: typeof AuthenticatedDashboardCommunityRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
+      preLoaderRoute: typeof DashboardCommunityRouteImport
+      parentRoute: typeof DashboardRoute
     }
-    '/_authenticated/dashboard/me': {
-      id: '/_authenticated/dashboard/me'
+    '/dashboard/me': {
+      id: '/dashboard/me'
       path: '/me'
       fullPath: '/dashboard/me'
-      preLoaderRoute: typeof AuthenticatedDashboardMeRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
+      preLoaderRoute: typeof DashboardMeRouteImport
+      parentRoute: typeof DashboardRoute
     }
-    '/_authenticated/dashboard/recovery': {
-      id: '/_authenticated/dashboard/recovery'
+    '/dashboard/recovery': {
+      id: '/dashboard/recovery'
       path: '/recovery'
       fullPath: '/dashboard/recovery'
-      preLoaderRoute: typeof AuthenticatedDashboardRecoveryRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
+      preLoaderRoute: typeof DashboardRecoveryRouteImport
+      parentRoute: typeof DashboardRoute
     }
   }
 }
-
-interface AuthenticatedDashboardRouteChildren {
-  AuthenticatedDashboardCommunityRoute: typeof AuthenticatedDashboardCommunityRoute
-  AuthenticatedDashboardMeRoute: typeof AuthenticatedDashboardMeRoute
-  AuthenticatedDashboardRecoveryRoute: typeof AuthenticatedDashboardRecoveryRoute
-  AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
-}
-
-const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
-  {
-    AuthenticatedDashboardCommunityRoute: AuthenticatedDashboardCommunityRoute,
-    AuthenticatedDashboardMeRoute: AuthenticatedDashboardMeRoute,
-    AuthenticatedDashboardRecoveryRoute: AuthenticatedDashboardRecoveryRoute,
-    AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
-  }
-
-const AuthenticatedDashboardRouteWithChildren =
-  AuthenticatedDashboardRoute._addFileChildren(
-    AuthenticatedDashboardRouteChildren,
-  )
-
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRouteWithChildren
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedDashboardRoute: AuthenticatedDashboardRouteWithChildren,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface ContinueRouteChildren {
   ContinueStepRoute: typeof ContinueStepRoute
@@ -308,11 +259,29 @@ const ContinueRouteWithChildren = ContinueRoute._addFileChildren(
   ContinueRouteChildren,
 )
 
+interface DashboardRouteChildren {
+  DashboardCommunityRoute: typeof DashboardCommunityRoute
+  DashboardMeRoute: typeof DashboardMeRoute
+  DashboardRecoveryRoute: typeof DashboardRecoveryRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
+}
+
+const DashboardRouteChildren: DashboardRouteChildren = {
+  DashboardCommunityRoute: DashboardCommunityRoute,
+  DashboardMeRoute: DashboardMeRoute,
+  DashboardRecoveryRoute: DashboardRecoveryRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
+}
+
+const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
+  DashboardRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ContinueRoute: ContinueRouteWithChildren,
+  DashboardRoute: DashboardRouteWithChildren,
   NextRoute: NextRoute,
 }
 export const routeTree = rootRouteImport

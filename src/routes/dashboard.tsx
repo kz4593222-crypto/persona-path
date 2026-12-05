@@ -2,8 +2,15 @@ import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import { Dumbbell, HeartPulse, UsersRound, UserRound, ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { accountQuery, useAccount } from "@/components/dashboard/use-account";
+import { readPendingPlan } from "@/lib/pending-plan";
+import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/_authenticated/dashboard")({
+export const Route = createFileRoute("/dashboard")({
+  ssr: false,
+  beforeLoad: async () => {
+    const { data } = await supabase.auth.getUser();
+    if (!data.user && !readPendingPlan()) throw redirect({ to: "/" });
+  },
   loader: ({ context }) => context.queryClient.ensureQueryData(accountQuery),
   head: () => ({ meta: [
     { title: "My Dashboard — Your 30-Day Fitness Plan" },

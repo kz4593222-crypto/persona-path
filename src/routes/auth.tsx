@@ -45,7 +45,10 @@ function AuthPage() {
     setBusy(true);
     const plan = readPendingPlan();
     try {
-      if (plan) { await save({ data: plan }); clearPendingPlan(); }
+      if (plan) {
+        await save({ data: { gender: plan.gender, goal: plan.goal, answers: plan.answers } });
+        clearPendingPlan();
+      }
       await navigate({ to: "/dashboard", replace: true });
     } catch {
       finishing.current = false;

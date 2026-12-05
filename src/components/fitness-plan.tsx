@@ -43,7 +43,7 @@ export function FitnessPlan({ gender, goal }: { gender: Gender; goal: GoalId }) 
     const plan = { gender, goal, answers };
     stashPendingPlan(plan);
     const { data } = await supabase.auth.getUser();
-    if (!data.user) { await navigate({ to: '/auth' }); return; }
+    if (!data.user) { await navigate({ to: '/dashboard', replace: true }); return; }
     try {
       await save({ data: plan });
       clearPendingPlan();

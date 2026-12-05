@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Heart, Reply, SendHorizontal, X, MessagesSquare, HelpCircle, CornerDownRight, Loader2 } from "lucide-react";
+import { Heart, Reply, SendHorizontal, X, MessagesSquare, HelpCircle, CornerDownRight, Loader2, LogIn } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAccount } from "@/components/dashboard/use-account";
 import { MemberPhotoButton } from "@/components/dashboard/member-avatar";
+import type { MemberCard } from "@/lib/account";
 import { formatMessageTime, useCommunityFeed, useCommunityLive, useMyThreads, useSendMessage, useToggleLike, type CommunityMessage, type Thread } from "@/components/dashboard/community-data";
 
 type View = "chat" | "questions" | "replies";
 
-export const Route = createFileRoute("/_authenticated/dashboard/community")({
+export const Route = createFileRoute("/dashboard/community")({
   validateSearch: (search: Record<string, unknown>): { view: View } => ({
     view: search["view"] === "questions" || search["view"] === "replies" ? search["view"] : "chat",
   }),
@@ -33,8 +34,16 @@ function CommunityTab() {
   const { view } = Route.useSearch();
   const { data: account } = useAccount();
   const [replyTo, setReplyTo] = useState<CommunityMessage | null>(null);
-  useCommunityLive();
-  if (!account) return null;
+  useCommunityLive(Boolean(account));
+  if (!account) return <main className={`plan-page dash-page community-page community-${view}`}>
+    <header className="dash-header"><p className="plan-eyebrow">Members helping members</p><h1 className="plan-title">Community</h1></header>
+    <section className="community-signin">
+      <span className="community-empty-icon"><LogIn aria-hidden="true" /></span>
+      <h2>Join the conversation</h2>
+      <p>Sign in from the Me section to ask questions, reply to members and take part in the group.</p>
+      <Button variant="next" asChild><Link to="/dashboard/me">Go to Me</Link></Button>
+    </section>
+  </main>;
   return <main className={`plan-page dash-page community-page community-${view}`}>
     <header className="dash-header">
       <p className="plan-eyebrow">Members helping members</p>
@@ -43,7 +52,7 @@ function CommunityTab() {
     <nav className="community-views" aria-label="Community views">
       {views.map(({ id, label, icon: Icon }) => <Link key={id} to="/dashboard/community" search={{ view: id }} className={view === id ? "is-active" : ""} aria-current={view === id ? "page" : undefined}><Icon aria-hidden="true" />{label}</Link>)}
     </nav>
-    {view === "chat" && <ChatFeed userId={account.userId} onReply={setReplyTo} />}
+    {view === "chat" && <ChatFeed userId={account.userId} profile={account.profile} onReply={setReplyTo} />}
     {view !== "chat" && <MyThreads userId={account.userId} kind={view} />}
     {view === "chat" && <div className="community-dock">
       <Composer userId={account.userId} replyTo={replyTo} onClearReply={() => setReplyTo(null)} />
@@ -67,7 +76,7 @@ function Quote({ message }: { message: CommunityMessage | undefined }) {
   </div>;
 }
 
-function ChatFeed({ userId, onReply }: { userId: string; onReply: (message: CommunityMessage) => void }) {
+function ChatFeed({ userId, profile, onReply }: { userId: string; profile: MemberCard; onReply: (message: CommunityMessage) => void }) {
   const feed = useCommunityFeed();
   const end = useRef<HTMLDivElement>(null);
   const count = feed.data?.messages.length ?? 0;
@@ -80,14 +89,18 @@ function ChatFeed({ userId, onReply }: { userId: string; onReply: (message: Comm
   return <ol className="chat-list" aria-label="Group chat messages">
     {feed.data.messages.map(message => {
       const mine = message.user_id === userId;
-      return <li key={message.id} className={`chat-row ${mine ? "is-mine" : ""}`}>
-        {!mine && message.author && <MemberPhotoButton member={message.author} showName={false} size="sm" />}
+      const isReply = Boolean(message.reply_to_id);
+      const sender = mine ? profile : message.author;
+      return <li key={message.id} className={`chat-row ${mine ? "is-mine" : ""} ${isReply ? "is-reply" : "is-question"}`}>
         <div className="chat-bubble">
-          {mine ? <span className="chat-author">You</span> : message.author && <MemberPhotoButton member={message.author} showName size="sm" />}
-          {message.reply_to_id ? <Quote message={feed.data.quoted[message.reply_to_id]} /> : <span className="chat-tag">Question</span>}
+          <div className="chat-message-head">
+            {sender ? <MemberPhotoButton member={sender} showName size="sm" /> : <span className="chat-author">Member</span>}
+            <span className={`chat-tag ${isReply ? "chat-tag-reply" : ""}`}>{isReply ? "Reply" : "Question"}</span>
+            <time dateTime={message.created_at}>{formatMessageTime(message.created_at)}</time>
+          </div>
+          {message.reply_to_id && <Quote message={feed.data.quoted[message.reply_to_id]} />}
           <p className="chat-body">{message.body}</p>
           <div className="chat-meta">
-            <time dateTime={message.created_at}>{formatMessageTime(message.created_at)}</time>
             <LikeButton message={message} userId={userId} />
             <button type="button" className="chat-action" onClick={() => onReply(message)} aria-label={`Reply to ${message.author?.display_name ?? "message"}`}><Reply aria-hidden="true" />Reply</button>
           </div>
