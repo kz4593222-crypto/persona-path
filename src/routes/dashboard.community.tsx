@@ -20,6 +20,8 @@ export const Route = createFileRoute("/dashboard/community")({
     { name: "description", content: "Group chat where members share problems, ask questions and reply to each other." },
     { property: "og:title", content: "Community — Ask and Answer Together" },
     { property: "og:description", content: "Ask questions and help other members." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: CommunityTab,
 });

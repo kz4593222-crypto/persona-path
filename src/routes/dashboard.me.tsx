@@ -114,7 +114,7 @@ function MeTab() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    await navigate({ to: "/dashboard/me", replace: true });
+    await navigate({ to: "/auth", replace: true });
   };
 
   const body = [

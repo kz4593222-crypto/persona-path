@@ -1,4 +1,4 @@
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
 import { Dumbbell, HeartPulse, UsersRound, UserRound, ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { accountQuery, useAccount } from "@/components/dashboard/use-account";

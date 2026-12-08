@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { currentPlanDay, daysSinceStart, nextNameChange } from '@/lib/account';
 import { bedtimeFor, dailyCalories, sleepTargetHours } from '@/lib/recovery';
+import { clearPendingPlan, readLocalFitnessPlan, readPendingPlan, stashPendingPlan } from '@/lib/pending-plan';
 
 const answers = { age: '25', height: '180', weight: '80', activity: 'moderate', fitness: 'beginner', sleep: '5-6' };
 
@@ -23,6 +24,19 @@ describe('plan start tracking', () => {
   });
   it('caps the current plan day at 30', () => {
     expect(currentPlanDay('2026-09-01T09:00:00', new Date('2026-11-02T09:00:00'))).toBe(30);
+  });
+});
+
+describe('guest plan before sign-in', () => {
+  it('keeps the finished plan and original start date available in this tab', () => {
+    const startedAt = '2026-12-05T10:00:00.000Z';
+    const plan = { gender: 'female' as const, goal: 'weight-loss' as const, answers, startedAt };
+    stashPendingPlan(plan);
+
+    expect(readPendingPlan()).toEqual(plan);
+    expect(readLocalFitnessPlan()?.plan_started_at).toBe(startedAt);
+    clearPendingPlan();
+    expect(readPendingPlan()).toBeNull();
   });
 });
 

@@ -25,9 +25,9 @@ describe("App routing", () => {
   it("matches the sign-in page and every dashboard section", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/auth").at(-1)?.routeId).toBe("/auth");
-    expect(router.matchRoutes("/dashboard").at(-1)?.routeId).toBe("/_authenticated/dashboard/");
+    expect(router.matchRoutes("/dashboard").at(-1)?.routeId).toBe("/dashboard/");
     for (const section of ["recovery", "community", "me"]) {
-      expect(router.matchRoutes(`/dashboard/${section}`).at(-1)?.routeId).toBe(`/_authenticated/dashboard/${section}`);
+      expect(router.matchRoutes(`/dashboard/${section}`).at(-1)?.routeId).toBe(`/dashboard/${section}`);
     }
   });
 });
