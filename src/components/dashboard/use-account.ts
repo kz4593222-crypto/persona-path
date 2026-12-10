@@ -16,8 +16,8 @@ export const accountQuery = queryOptions({
   queryKey: ['account'],
   queryFn: async (): Promise<Account | null> => {
     const { data: auth, error: authError } = await supabase.auth.getUser();
-    if (authError) throw new Error('Please sign in again.');
     if (!auth.user) return null;
+    if (authError) throw new Error('Please sign in again.');
     const [profile, fitness] = await Promise.all([
       supabase.from('profiles').select('id, display_name, avatar_url, avatar_path, name_changed_at').eq('id', auth.user.id).maybeSingle(),
       supabase.from('fitness_profiles').select('gender, goal, answers, plan_started_at').eq('user_id', auth.user.id).maybeSingle(),
