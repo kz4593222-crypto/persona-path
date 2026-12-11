@@ -55,7 +55,7 @@
 - [x] Show sender name and photo on community messages; tapping opens the enlarged photo only.
 
 # Optional sign-in and clearer community threads
-- [ ] Open the finished routine directly without forcing sign-in; keep guest plan and device progress available.
-- [ ] Put sign-in/sign-up entry in Me; keep private account and community actions behind authentication.
-- [ ] Present community questions and their replies as clearly grouped, readable threads.
-- [ ] Verify guest completion, Me sign-in entry, and community thread behavior.
+- [x] Open the finished routine directly without forcing sign-in; keep guest plan and device progress available.
+- [x] Put sign-in/sign-up entry in Me; keep private account and community actions behind authentication.
+- [x] Present community questions and their replies as clearly grouped, readable threads.
+- [x] Verify guest completion, Me sign-in entry, and community guest prompt.
