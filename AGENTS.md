@@ -25,3 +25,4 @@
 - Community reads/writes use the browser client under RLS with realtime invalidation of `['community']`; replies are messages with `reply_to_id`, likes are a separate table.
 - Profile photos live in a private bucket (public buckets are blocked by workspace policy) readable by signed-in members and shown via signed URLs.
 - Recovery guidance is a fixed browser-safe formula module (no AI), covered by tests.
+- Store the selected interface locale in a root-level browser-safe provider with separate translation dictionaries, so language changes persist without altering questionnaire or profile data.

@@ -59,3 +59,9 @@
 - [x] Put sign-in/sign-up entry in Me; keep private account and community actions behind authentication.
 - [x] Present community questions and their replies as clearly grouped, readable threads.
 - [x] Verify guest completion, Me sign-in entry, and community guest prompt.
+
+# Me settings and app languages
+- [ ] Match the reference with sign-in/sign-up first, language selection second, and health answers/plan details afterward.
+- [ ] Persist language choice and apply translated UI throughout onboarding, plan, recovery, community, Me, and sign-in; support right-to-left languages.
+- [ ] Keep guest plan use, protect Community behind sign-in, and avoid premium wording.
+- [ ] Test language persistence/translations, Me guest/account states, and community access.
